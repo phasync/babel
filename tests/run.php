@@ -22,7 +22,9 @@ foreach (glob($dir . '/*.php') as $case) {
     }
     $queue[] = $case;
 }
-$cmd = fn ($case) => 'cd ' . escapeshellarg($dir) . ' && exec php -d display_errors=1 -d error_reporting=-1 -d html_errors=0 -d log_errors=0 '
+// include_path and short_open_tag are pinned: they differ between PHP builds (include_path shows in
+// include failure messages)
+$cmd = fn ($case) => 'cd ' . escapeshellarg($dir) . ' && exec ' . escapeshellarg(PHP_BINARY) . ' -d display_errors=1 -d error_reporting=-1 -d html_errors=0 -d log_errors=0 -d include_path=.:/usr/share/php -d short_open_tag=0 '
     . escapeshellarg(__DIR__ . '/harness.php') . ' ' . escapeshellarg($case) . ' 2>&1';
 $running = [];
 $results = [];
@@ -52,11 +54,18 @@ while ($queue || $running) {
 }
 ksort($results);
 $pass = $fail = 0;
+$skipped = [];
 foreach ($results as $case => $got) {
+    if (str_starts_with($got, 'SKIP: ')) {
+        $skipped[] = "SKIP  " . basename($case) . " (" . substr(trim($got), 6) . ")\n";
+        continue;
+    }
     $got = str_replace($dir, '{DIR}', $got);
     // The test include wrapper's failure for a missing include file reads differently from PHP's own.
     $got = str_replace('Failed to open stream: "phasync\\Babel\\Tests\\IncludeWrapper::stream_open" call failed', 'Failed to open stream: No such file or directory', $got);
-    $want = file_get_contents(substr($case, 0, -4) . '.expect');
+    // The .expect files record PHP 8.5; <case>.<major>.<minor>.expect holds what another PHP does differently.
+    $versioned = substr($case, 0, -4) . '.' . PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION . '.expect';
+    $want = file_get_contents(is_file($versioned) ? $versioned : substr($case, 0, -4) . '.expect');
     if ($got === $want) {
         ++$pass;
     } else {
@@ -64,5 +73,5 @@ foreach ($results as $case => $got) {
         echo "FAIL  ", basename($case), "\n--- expected\n", $want, "\n--- got\n", $got, "\n";
     }
 }
-echo "$pass passed, $fail failed\n";
+echo implode('', $skipped), "$pass passed, $fail failed, ", count($skipped), " skipped\n";
 exit($fail ? 1 : 0);

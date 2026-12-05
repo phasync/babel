@@ -12,6 +12,15 @@ $case = realpath($argv[1]);
 $map = require __DIR__ . '/map.php';
 $babel = new Babel($map['functions'], $map['classes'], constants: $map['constants'] ?? []);
 
+// The .expect files record PHP 8.5. On an older PHP a case written in syntax it doesn't have yet is skipped.
+if (PHP_VERSION_ID < 80500) {
+    exec(escapeshellarg(PHP_BINARY) . ' -d short_open_tag=0 -l ' . escapeshellarg($case) . ' 2>&1', $o, $rc);
+    if ($rc !== 0) {
+        echo "SKIP: needs a newer PHP: ", trim(preg_replace('/\s+/', ' ', implode(' ', $o))), "\n";
+        exit;
+    }
+}
+
 // Invariants checked for every case, before running it.
 $src = file_get_contents($case);
 $out = $babel->translate($src, $case);
@@ -20,7 +29,8 @@ if (preg_match_all('/\r\n|\r|\n/', $src) !== preg_match_all('/\r\n|\r|\n/', $out
 }
 $tmp = tempnam(sys_get_temp_dir(), 'bl') . '.php';
 file_put_contents($tmp, $out);
-exec('php -l ' . escapeshellarg($tmp) . ' 2>&1', $o, $rc);
+$o = [];
+exec(escapeshellarg(PHP_BINARY) . ' -d short_open_tag=0 -l ' . escapeshellarg($tmp) . ' 2>&1', $o, $rc);
 unlink($tmp);
 if ($rc !== 0) {
     echo "INVARIANT: translated output fails php -l: ", implode(' ', $o), "\n";
