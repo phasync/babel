@@ -1,0 +1,22 @@
+HOOK:fopen
+HOOK:fopen
+HOOK:sleepHOOK:usleep
+a
+b
+1
+HOOK:strtoupper
+HOOK:strtoupper
+ak
+bool(true)
+bool(true)
+2
+bool(true)
+bool(true)
+2
+HOOK:strtoupperbc
+aHOOK:strtoupperc
+
+Deprecated: Function mb_ereg_replace_callback() is deprecated since 8.6, because the underlying library is no longer maintained in {DIR}/r3_callables_19.php on line 26
+abHOOK:strtoupper
+HOOK:fopen
+Repl\Thing

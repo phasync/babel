@@ -1,0 +1,6 @@
+
+Fatal error: Uncaught Error: Class "Pdo\Sqlite" not found in {DIR}/r1_clsres_22.php:6
+Stack trace:
+#0 {TESTS}/harness.php(51): require()
+#1 {main}
+  thrown in {DIR}/r1_clsres_22.php on line 6

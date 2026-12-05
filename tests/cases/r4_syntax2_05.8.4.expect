@@ -1,0 +1,8 @@
+A Repl\Thing B
+  HOOK:strtoupper C trim
+D repl E q
+x HOOK:strtoupper y now {$cls::$p}
+a b repl Repl\Thing c
+repl
+|trim
+26

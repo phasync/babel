@@ -1,0 +1,7 @@
+
+Deprecated: Calling a function "readonly" is deprecated since 8.6 in {DIR}/r2_syntax_18.php on line 6
+Repl\Thing HOOK:fopen
+mrfne
+Repl\Err Repl\Thing
+Repl\Thing HOOK:strtoupper method 1
+Repl\Thing HOOK:fopen

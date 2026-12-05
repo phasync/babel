@@ -1,0 +1,7 @@
+
+Deprecated: Calling a function "readonly" is deprecated since 8.6 in {DIR}/r4_syntax2_16.php on line 6
+App\enum Repl\Thing Repl\Thing
+pe pr match:HOOK:strtoupper HOOK:fopen exit
+App\enum,Repl\Thing
+yes Repl\Thing repl repl
+3 App\enum

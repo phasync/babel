@@ -1,0 +1,21 @@
+truetruetruetruefalse
+true
+Deprecated: Calling is_a() with a string when $allow_string is false in {DIR}/r1_clsres_04.php on line 7
+false
+truefalsefalsefalse
+truetruefalsetruetruefalse
+truetruetruetruetrue
+'Exception''Exception'
+array (
+)array (
+  'Exception' => 'Exception',
+)array (
+)
+array (
+  0 => 'who',
+)array (
+  'p' => 'repl',
+)
+Repl\ThingRepl\BaseRepl\Thing
+Repl\ThingRepl\ThingRepl\Thing
+Exception

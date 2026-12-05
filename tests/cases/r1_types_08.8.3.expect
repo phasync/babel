@@ -1,0 +1,14 @@
+Repl\Thing Repl\Thing|Repl\Err
+?Repl\PDO ?Repl\Contract
+Repl\Base Repl\Thing Repl\Thing Repl\Thing
+Other\Thing Other\Base Repl\Thing ?Other\Sub\Thing Other\Thing Other\Thing
+Repl\Thing Repl\Thing Other\Thing Other\Thing Repl\Thing Repl\Base Repl\Contract Repl\Err
+Other\Thing Repl\Thing Repl\Thing Repl\Err
+Repl\PDO ?Repl\PDO Repl\PDO|Repl\Thing PDOException|PDOStatement|null ?Repl\PDO Repl\PDO Repl\PDO
+ok
+
+Fatal error: Uncaught Error: Class "Pdo\Sqlite" not found in {DIR}/r1_types_08.php:33
+Stack trace:
+#0 {TESTS}/harness.php(51): require()
+#1 {main}
+  thrown in {DIR}/r1_types_08.php on line 33

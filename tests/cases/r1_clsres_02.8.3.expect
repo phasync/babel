@@ -1,0 +1,13 @@
+app\Thing app\PDO Repl\PDO Repl\PDO app\Thing app\PDO
+app\Thing
+app\PDO
+Repl\PDO
+?Repl\PDO
+bool(false)
+bool(false)
+
+Fatal error: Uncaught Error: Class "Pdo\Sqlite" not found in {DIR}/r1_clsres_02.php:9
+Stack trace:
+#0 {TESTS}/harness.php(51): require()
+#1 {main}
+  thrown in {DIR}/r1_clsres_02.php on line 9

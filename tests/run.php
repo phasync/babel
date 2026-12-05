@@ -60,7 +60,7 @@ foreach ($results as $case => $got) {
         $skipped[] = "SKIP  " . basename($case) . " (" . substr(trim($got), 6) . ")\n";
         continue;
     }
-    $got = str_replace($dir, '{DIR}', $got);
+    $got = str_replace([$dir, __DIR__], ['{DIR}', '{TESTS}'], $got);
     // The test include wrapper's failure for a missing include file reads differently from PHP's own.
     $got = str_replace('Failed to open stream: "phasync\\Babel\\Tests\\IncludeWrapper::stream_open" call failed', 'Failed to open stream: No such file or directory', $got);
     // The .expect files record PHP 8.5; <case>.<major>.<minor>.expect holds what another PHP does differently.
